@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emberfall Run</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="game-wrap" aria-label="Emberfall Run game">
+        <canvas id="game" width="1280" height="720"></canvas>
+
+        <div class="hud" aria-hidden="true">
+          <div class="hud-row">
+            <div class="meter">
+              <span class="meter-label">HP</span>
+              <div class="meter-track"><div id="hpBar" class="meter-fill hp"></div></div>
+              <span id="hpText" class="meter-value">100</span>
+            </div>
+            <div class="stat">
+              <span>Time</span>
+              <strong id="timeText">00:00</strong>
+            </div>
+            <div class="stat">
+              <span>Kills</span>
+              <strong id="killsText">0</strong>
+            </div>
+          </div>
+
+          <div class="xp-row">
+            <div class="meter xp-meter">
+              <span class="meter-label">LV <strong id="levelText">1</strong></span>
+              <div class="meter-track"><div id="xpBar" class="meter-fill xp"></div></div>
+              <span id="xpText" class="meter-value">0 / 8</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="startOverlay" class="overlay">
+          <div class="panel start-panel">
+            <p class="eyebrow">Top-down roguelite prototype</p>
+            <h1>Emberfall Run</h1>
+            <p class="copy">
+              Keep moving, thin the swarm, and stack upgrades before the arena gets mean.
+            </p>
+            <button id="startButton" class="primary-btn">Start Run</button>
+            <div class="controls">
+              <span>WASD / Arrows move</span>
+              <span>Mouse aims</span>
+              <span>Auto-fire</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="upgradeOverlay" class="overlay hidden">
+          <div class="panel upgrade-panel">
+            <p class="eyebrow">Level up</p>
+            <h2>Choose an upgrade</h2>
+            <div id="upgradeCards" class="upgrade-grid"></div>
+          </div>
+        </div>
+
+        <div id="gameOverOverlay" class="overlay hidden">
+          <div class="panel start-panel">
+            <p class="eyebrow">Run ended</p>
+            <h2>Game Over</h2>
+            <p id="finalStats" class="copy"></p>
+            <button id="restartButton" class="primary-btn">Run It Back</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
